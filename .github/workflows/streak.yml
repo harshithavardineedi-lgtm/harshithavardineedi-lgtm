@@ -4,6 +4,11 @@ name: Update Contribution Streak
 on:
   schedule:
     - cron: "0 3 * * *"
+
+  push:
+    paths:
+      - ".github/workflows/streak.yml"
+
   workflow_dispatch:
 
 permissions:
@@ -15,12 +20,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Generate streak stats
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          options: user=${{ github.repository_owner }}&theme=transparent&hide_border=true&disable_animations=true
+          options: user=${{ github.repository_owner }}&background=transparent&hide_border=true&ring=7C3AED&fire=FF4ECD&currStreakLabel=00BFFF&sideLabels=7C3AED&dates=777777&disable_animations=true
           path: profile/streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -35,5 +40,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git commit -m "Update contribution streak"
           git push
