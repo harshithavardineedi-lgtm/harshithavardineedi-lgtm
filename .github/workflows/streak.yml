@@ -1,3 +1,4 @@
+
 name: Update Contribution Streak
 
 on:
@@ -17,9 +18,9 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Generate streak stats
-        uses: zients/github-readme-streak-stats@v2
+        uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          options: user=${{ github.repository_owner }}&background=transparent&hide_border=true&ring=7C3AED&fire=FF4ECD&currStreakLabel=00BFFF&sideLabels=7C3AED&dates=777777&disable_animations=true
+          options: user=${{ github.repository_owner }}&theme=transparent&hide_border=true&disable_animations=true
           path: profile/streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
